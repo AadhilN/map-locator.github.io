@@ -18,41 +18,38 @@
         <div class="controls">
             <label for="latitude">Latitude:</label>
             <input id="latitude" type="text" inputmode="decimal">
-
             <label for="longitude">Longitude:</label>
             <input id="longitude" type="text" inputmode="decimal">
-
             <button id="locate">Locate</button>
-
-            <span id="message" class="error"></span>
         </div>
-        <div id="output" style="color: blue; padding: 0 15px 15px 15px;"></div>
+        <div id="output" style="color: blue; padding: 0 12px 12px 12px;"></div>
         <div id="map"></div>
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script>
             const map = L.map('map').setView([0, 0], 2);
-            document.getElementById('output').textContent = ' ';
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
             }).addTo(map);
             let marker = null;
-            const error = document.getElementById('message');
+            const output = document.getElementById('output');
             document.getElementById('locate').addEventListener('click', () => {
-                error.textContent = '';
+                output.textContent = '';
                 const latStr = document.getElementById('latitude').value.trim();
                 const lonStr = document.getElementById('longitude').value.trim();
+                output.style.color = 'red';
                 if (!latStr || !lonStr) {
-                    error.textContent = 'Enter both latitude and longitude!';
+                    output.textContent = 'Enter both latitude and longitude!';
                     return;
                 }
                 const lat = parseFloat(latStr);
                 const lon = parseFloat(lonStr);
                 if (Number.isNaN(lat) || Number.isNaN(lon)) {
-                    error.textContent = 'Latitude and longitude must be valid numbers!';
+
+                    output.textContent = 'Latitude and longitude must be valid numbers!';
                     return;
                 }
                 if (lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-                    error.textContent = 'Latitude must be between -90 and 90; longitude between -180 and 180.';
+                    output.textContent = 'Latitude must be between -90 and 90; longitude between -180 and 180.';
                     return;
                 }
                 if (marker!=null) {
@@ -68,16 +65,15 @@
                     }
                 }).then(response => response.json()).then(data => {
                     if (data != null && data.display_name != null) {
-                        document.getElementById('output').textContent = data.display_name;
+                        output.style.color = 'blue';
+                        output.textContent = data.display_name;
                     }
                     else{
-                        document.getElementById('output').textContent = 'No address found!'
+                        output.style.color = 'red';
+                        output.textContent = 'No address found!'
                     }
                 });
         });
         </script>
     </body>
-
 </html>
-
-
