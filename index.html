@@ -23,14 +23,15 @@
             <input id="longitude" type="text" inputmode="decimal">
 
             <button id="locate">Locate</button>
-            <label id="output" style="color: blue"></label>
 
             <span id="message" class="error"></span>
         </div>
+        <div id="output" style="color: blue; padding: 0 15px 15px 15px;"></div>
         <div id="map"></div>
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script>
             const map = L.map('map').setView([0, 0], 2);
+            document.getElementById('output').textContent = ' ';
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
             }).addTo(map);
@@ -73,4 +74,5 @@
         });
         </script>
     </body>
+
 </html>
